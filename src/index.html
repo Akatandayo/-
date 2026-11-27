@@ -1,0 +1,68 @@
+<title>ボールバトル・アリーナ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@400;700;800&family=DotGothic16&family=Yuji+Syuku&family=Yusei+Magic&family=Zen+Antique&family=Bebas+Neue&display=swap">
+<!--STYLE-->
+<!--BODY-->
+<div class="app" id="app">
+  <section id="setup">
+    <header class="top">
+      <h1 class="logo"><span>BALL BATTLE</span><b>ARENA</b></h1>
+      <p class="lead">壁に跳ね返りながら自動で戦うオートバトル。キャラと技（最大3つ）を選んで観戦しよう。</p>
+    </header>
+
+    <div class="modeBar" role="group" aria-label="モード">
+      <button class="mode" data-mode="duel" aria-pressed="true">1対1</button>
+      <button class="mode" data-mode="tour" aria-pressed="false">トーナメント</button>
+    </div>
+
+    <div id="duelPane" class="pane">
+      <div class="opts" role="group" aria-label="ラウンド数">
+        <span class="optLabel">ラウンド</span>
+        <button class="opt" data-bo="1">1本勝負</button>
+        <button class="opt" data-bo="3">2本先取</button>
+        <button class="opt" data-bo="5">3本先取</button>
+      </div>
+      <div class="sides" id="sides"></div>
+    </div>
+
+    <div id="tourPane" class="pane" hidden>
+      <div class="opts" role="group" aria-label="勝ち抜け条件">
+        <span class="optLabel">勝ち抜け</span>
+        <button class="opt" data-fmt="2">2勝で通過・2敗で脱落</button>
+        <button class="opt" data-fmt="3">3勝で通過・3敗で脱落</button>
+      </div>
+      <div class="opts" role="group" aria-label="1試合のラウンド数">
+        <span class="optLabel">各試合</span>
+        <button class="opt" data-tbo="1">1本勝負</button>
+        <button class="opt" data-tbo="3">2本先取</button>
+        <span class="optHint">決勝は2本先取</span>
+      </div>
+      <p class="tourHelp">出場するキャラを選んで、それぞれの技（最大3つ）を決めてください。同じ成績どうしで当たり、決まった勝ち数で決勝へ、負け数で脱落します。</p>
+      <div class="entrants" id="entrants"></div>
+    </div>
+
+    <p class="note" id="note">技はクールタイムが終わると自動で発動します。</p>
+    <div class="startBar"><button class="primary" id="startBtn">観戦スタート</button></div>
+  </section>
+
+  <section id="battle" hidden>
+    <div class="stageWrap" id="stageWrap">
+      <canvas id="stage" aria-label="バトル画面"></canvas>
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+    <div class="controls" id="controls">
+      <div class="seg" role="group" aria-label="再生速度">
+        <button class="ctl" data-speed="1" aria-pressed="true">×1</button>
+        <button class="ctl" data-speed="2" aria-pressed="false">×2</button>
+        <button class="ctl" data-speed="4" aria-pressed="false">×4</button>
+      </div>
+      <button class="ctl" id="pauseBtn">一時停止</button>
+      <button class="ctl" id="sndBtn" aria-pressed="false">音 OFF</button>
+      <button class="ctl" id="backBtn">編成に戻る</button>
+    </div>
+  </section>
+</div>
+<!--ART-->
+<!--SCRIPT-->
